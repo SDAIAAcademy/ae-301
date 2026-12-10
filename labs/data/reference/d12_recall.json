@@ -1,0 +1,16 @@
+{
+ "char n-grams": {
+  "msa": 0.309,
+  "gulf": 0.288,
+  "arabizi": 0.02,
+  "en": 0.467,
+  "all": 0.271
+ },
+ "embedding": {
+  "msa": 0.209,
+  "gulf": 0.353,
+  "arabizi": 0.02,
+  "en": 0.467,
+  "all": 0.262
+ }
+}

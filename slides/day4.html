@@ -1,0 +1,163 @@
+<section class="slide title" id="title" data-auto="title">
+  <aside class="notes"><p>Capstone day. The morning is for finishing; the afternoon is the defences: eight minutes each, then four minutes of questions. Before the first defence, check that every participant has a public repository link and that the assessor has an unseen batch ready for each task (for Sawaqi: labelled messages in the four columns of labs/capstone/batch.example.csv).</p></aside>
+</section>
+
+<section class="slide" data-label="Agenda" id="agenda">
+  <div class="kicker">Day 4</div>
+  <h2>Finish, publish, defend</h2>
+  <div class="agenda">
+    <div class="item now"><div><b>Morning · finish</b><small>Complete the comparison table on the test split, re-run the smoke test, test a clean clone, finish the README and the model card</small></div></div>
+    <div class="item"><div><b>Deadline · publish</b><small>The public repository, with the table, the model card and the timestamped logs committed</small></div></div>
+    <div class="item"><div><b>Afternoon · defend</b><small>Eight minutes each: the table, a re-score on an unseen batch, two errors explained; then four minutes of questions</small></div></div>
+  </div>
+  <aside class="notes"><p>Fix the deadline time on the board. Participants who are behind should cut scope (one prompted model instead of two, never fewer varieties in the table) rather than miss the deadline.</p></aside>
+</section>
+
+<section class="slide" data-label="The brief" id="the-brief" data-lo="LO3 LO6">
+  <div class="kicker">What you build</div>
+  <h2>A routing and extraction service, with its evidence</h2>
+  <div class="cols cols-2">
+    <div class="chat">
+      <div class="msg user"><span class="who">Customer</span>الماي مقطوع من امس في حي الياسمين، رقم الحساب 3055512345</div>
+      <div class="msg ai"><span class="who">Your service</span>department: supply · confidence: 0.91 · variety: arabic · handoff: false · account_number: 3055512345 · district: yasmeen</div>
+    </div>
+    <ul class="bullets small">
+      <li>For Sawaqi, or for a comparable text task of your own with synthetic data.</li>
+      <li>Routing, compared three ways on one test split.</li>
+      <li>Extraction that is masked, validated and scored by field.</li>
+      <li>A served model, a smoke test and a model card.</li>
+    </ul>
+  </div>
+  <aside class="notes"><p>The reply on the slide shows the shape of a decision; its values are illustrative. The starter in labs/capstone/ is Lab 3.4's service as one file with an evaluation script. A task of the participant's own is allowed when it has the same shape: at least two language varieties, at least five classes, fields to extract, a split by the unit that repeats, and data generated with a fixed seed. No real personal data in any file or prompt.</p></aside>
+</section>
+
+<section class="slide" data-label="The table" id="the-comparison-table" data-lo="LO5">
+  <div class="kicker">The numbers the README reports</div>
+  <h2>Three approaches, by variety, with latency and cost</h2>
+  <table class="t small">
+    <tr><th>Approach</th><th class="num">Macro F1</th><th class="num">MSA</th><th class="num">Gulf</th><th class="num">Arabizi</th><th class="num">English</th><th class="num">Latency p50 / p95</th><th class="num">Cost per 1,000</th></tr>
+    <tr><td>Classical baseline</td><td class="num">…</td><td class="num">…</td><td class="num">…</td><td class="num">…</td><td class="num">…</td><td class="num">…</td><td class="num">…</td></tr>
+    <tr><td>Prompted generative model</td><td class="num">…</td><td class="num">…</td><td class="num">…</td><td class="num">…</td><td class="num">…</td><td class="num">…</td><td class="num">…</td></tr>
+    <tr><td>Fine-tuned encoder</td><td class="num">…</td><td class="num">…</td><td class="num">…</td><td class="num">…</td><td class="num">…</td><td class="num">…</td><td class="num">…</td></tr>
+  </table>
+  <ul class="bullets small mt-s">
+    <li>One held-out test split, split by customer, measured once per approach.</li>
+    <li>Latency on a processor, and on which one. Cost at the prices you read, with the date.</li>
+    <li>A recommendation in three sentences someone can disagree with.</li>
+  </ul>
+  <aside class="notes"><p>The first criterion, 25 points. A table with one average and no columns by variety loses most of them, as does a missing baseline row. A recommendation that does not follow from the table loses the rest: "the baseline, with a hand-off for Arabizi" is a full-marks answer if the table says so.</p></aside>
+</section>
+
+<section class="slide" data-label="Evidence" id="extraction-and-adaptation" data-lo="LO3 LO4">
+  <div class="kicker">Two criteria, 20 points each</div>
+  <h2>Extraction and adaptation are scored on their evidence</h2>
+  <div class="cols cols-2">
+    <div class="card c-teal"><h4>Extraction</h4>
+      <ul class="bullets small mb0">
+        <li>A masking test that passes: no account or phone number leaves.</li>
+        <li>A schema whose validators reject wrong values.</li>
+        <li>Precision and recall for each field, next to a pattern baseline.</li>
+        <li>The log of validation failures, with what the service did.</li>
+      </ul></div>
+    <div class="card c-purple"><h4>Adaptation</h4>
+      <ul class="bullets small mb0">
+        <li>A full fine-tuning run and a low-rank adapter run, same split.</li>
+        <li>Trainable-parameter counts and the memory budget.</li>
+        <li>Training logs with timestamps; the epoch chosen on validation.</li>
+        <li>Test scores for both, by variety, and which one you would keep.</li>
+      </ul></div>
+  </div>
+  <aside class="notes"><p>Neither criterion asks for the neural model to win. Extraction is scored on masking, validation and field-level measurement; adaptation on the comparison and its logs. Text sent to a hosted model without masking costs marks under extraction whatever the scores are.</p></aside>
+</section>
+
+<section class="slide" data-label="Rubric" id="rubric" data-lo="LO3 LO4 LO5 LO6">
+  <div class="kicker">How the repository is scored</div>
+  <h2>Five criteria, 100 points</h2>
+  <div class="bars">
+    <div class="row"><span>Three-way comparison</span><div class="bar c-teal" style="--w:100%"></div><span class="val">25%</span></div>
+    <div class="row"><span>Extraction</span><div class="bar c-cyan" style="--w:80%"></div><span class="val">20%</span></div>
+    <div class="row"><span>Adaptation</span><div class="bar c-purple" style="--w:80%"></div><span class="val">20%</span></div>
+    <div class="row"><span>Service and model card</span><div class="bar c-coral" style="--w:80%"></div><span class="val">20%</span></div>
+    <div class="row"><span>Reproducibility</span><div class="bar c-amber" style="--w:60%"></div><span class="val">15%</span></div>
+  </div>
+  <div class="callout tip small mt"><b>Pass:</b> 70% overall, and at least 60% on this rubric. The repository is 60% of the result, the defence 20%, the supervised checks 20%.</div>
+  <aside class="notes"><p>Service and model card: the service runs, passes the smoke test, and the card states results by variety and the hand-off rule in words a contact-centre lead can act on. Reproducibility: a clean clone runs with uv run, the seed is fixed, and every number in the README has a committed, timestamped log behind it. The supervised checks are the entry and exit checks without AI assistance.</p></aside>
+</section>
+
+<section class="slide" data-label="Defence" id="defence-format" data-lo="LO5 LO6">
+  <div class="kicker">The defence</div>
+  <h2>Eight minutes, then four minutes of questions</h2>
+  <div class="cols cols-3">
+    <div class="card c-teal"><h4>3 min · the table</h4><p class="small mb0">The task, the three rows by variety, and your recommendation.</p></div>
+    <div class="card c-cyan"><h4>3 min · a re-score</h4><p class="small mb0">The assessor gives a labelled batch you have not seen. Score your served model on it, live.</p></div>
+    <div class="card c-coral"><h4>2 min · two errors</h4><p class="small mb0">Two messages from that batch your model got wrong: the cause of each, and the remedy.</p></div>
+  </div>
+  <div class="callout note small mt"><b>AI assistants were allowed in full.</b> The defence is where you show that the decisions are yours.</div>
+  <aside class="notes"><p>Assessors: for Sawaqi, draw a batch of 20 to 40 labelled messages with prepare_data.py under another seed, in the columns msg_id, text, variety, department; the participant runs capstone/evaluate.py --batch on it. For a task of the participant's own, ask for their generator a day ahead and draw the batch from it yourself. If the re-score differs much from the README, that is the conversation: a calm explanation (small batch, another variety mix) scores well; a test split that chose a threshold does not.</p></aside>
+</section>
+
+<section class="slide" data-label="Costs marks" id="what-costs-marks">
+  <div class="kicker">Before you publish</div>
+  <h2>Four things that cost marks, each checkable in a minute</h2>
+  <div class="cols cols-2">
+    <div class="card c-coral flat"><h4>No baseline row, or no varieties</h4><p class="small mb0">One average hides the group the model fails.</p></div>
+    <div class="card c-coral flat"><h4>The test split chose something</h4><p class="small mb0">A threshold, a prompt, an epoch or a learning rate.</p></div>
+    <div class="card c-coral flat"><h4>Unmasked text left the machine</h4><p class="small mb0">An account or phone number in a prompt or a log.</p></div>
+    <div class="card c-coral flat"><h4>A number with no log</h4><p class="small mb0">Every figure in the README points at a committed file.</p></div>
+  </div>
+  <aside class="notes"><p>Ask the participants to check each other's repositories against these four before the deadline: five minutes in pairs. A search of the repository for the pattern of an account number finds the third one quickly.</p></aside>
+</section>
+
+<section class="slide order" data-label="Running order" id="running-order">
+  <div class="kicker">Running order</div>
+  <h2>Who defends when</h2>
+  <table class="t small">
+    <tr><th>#</th><th>Participant</th><th>Repository</th></tr>
+    <tr><td>1</td><td><input placeholder="Name"></td><td><input placeholder="Repository"></td></tr>
+    <tr><td>2</td><td><input placeholder="Name"></td><td><input placeholder="Repository"></td></tr>
+    <tr><td>3</td><td><input placeholder="Name"></td><td><input placeholder="Repository"></td></tr>
+    <tr><td>4</td><td><input placeholder="Name"></td><td><input placeholder="Repository"></td></tr>
+    <tr><td>5</td><td><input placeholder="Name"></td><td><input placeholder="Repository"></td></tr>
+    <tr><td>6</td><td><input placeholder="Name"></td><td><input placeholder="Repository"></td></tr>
+  </table>
+  <aside class="notes"><p>Fill in during the morning. Fifteen minutes per slot: eight for the defence, four for questions, three for changeover.</p></aside>
+</section>
+
+<section class="slide dark" data-label="Final prep" id="final-prep">
+  <div class="kicker">Final preparation</div>
+  <h1>Ten minutes: clone it clean, run the smoke test</h1>
+  <div class="timer" data-minutes="10"></div>
+  <p class="lead">Clone your public repository into a new folder, run the smoke test and re-score the example batch. If that fails, the assessor's batch will too.</p>
+  <aside class="notes"><p>The clean-clone test catches most reproducibility losses: a model file that was never committed, a key in a local file, a path that only exists on the participant's laptop.</p></aside>
+</section>
+
+<section class="slide dark presenting" data-label="Now defending" id="now-presenting">
+  <div class="kicker center">Now defending</div>
+  <div class="center"><input placeholder="Name and repository"></div>
+  <div class="timers mt">
+    <div><h3>Defence</h3><div class="timer" data-minutes="8"></div></div>
+    <div><h3>Questions</h3><div class="timer" data-minutes="4"></div></div>
+  </div>
+  <aside class="notes"><p>Start the first timer when the participant starts speaking: three, three and two minutes. Start the second for the questions. Hand over the batch file at the start of the re-score, not before.</p></aside>
+</section>
+
+<section class="slide" data-label="Review" id="review">
+  <div class="kicker">After the defences</div>
+  <h2>What the room learned</h2>
+  <div class="cols cols-3">
+    <div class="card c-teal"><h4>The row that won</h4><p class="small mb0">How many chose the baseline, the prompted model, the encoder? On what evidence?</p></div>
+    <div class="card c-coral"><h4>The weakest variety</h4><p class="small mb0">Which variety failed most often, and which hand-off rule handled it best?</p></div>
+    <div class="card c-purple"><h4>The re-score gap</h4><p class="small mb0">Whose unseen batch came closest to their README, and why?</p></div>
+  </div>
+  <aside class="notes"><p>Ten minutes. Ask participants to name one decision of another participant that they would copy.</p></aside>
+</section>
+
+<section class="slide" data-label="What next" id="what-next">
+  <div class="kicker">What next</div>
+  <h2>The follow-up task, and the AI Engineering Associate badge</h2>
+  <ul class="bullets">
+    <li><b>Follow-up task.</b> Within four weeks, put one text task from your own work through the same table: a baseline, one alternative, results by subgroup, latency and cost.</li>
+    <li><b>Keep the repository.</b> This course is one of those that help prepare for the AI Engineering Associate level, and the repository is your record of the work.</li>
+  </ul>
+  <aside class="notes"><p>The catalog names a tracked follow-up task for this format; confirm its exact wording and deadline with the programme office before the cohort, then replace the first bullet if it differs.</p></aside>
+</section>

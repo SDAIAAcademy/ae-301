@@ -1,0 +1,56 @@
+[
+ {
+  "gap": "الماي [MASK] عندنا من الصبح",
+  "encoder fills": [
+   "يطلع",
+   "مقطوع",
+   "في",
+   "يجي",
+   "عليكم"
+  ],
+  "prefix": "الماي",
+  "decoder continues": [
+   "يسرب",
+   "ري",
+   "يطلع",
+   "يـ",
+   "ه"
+  ]
+ },
+ {
+  "gap": "the water [MASK] is very weak on the second floor",
+  "encoder fills": [
+   "pressure",
+   "house",
+   "bill",
+   "tap",
+   "wage"
+  ],
+  "prefix": "the water",
+  "decoder continues": [
+   "comes",
+   "coming",
+   "is",
+   "tasted",
+   "my"
+  ]
+ },
+ {
+  "gap": "el [MASK] maqtoo3 3indna",
+  "encoder fills": [
+   "mai",
+   "3",
+   "fatoora",
+   "aadad",
+   "may"
+  ],
+  "prefix": "el",
+  "decoder continues": [
+   "3",
+   "mai",
+   "fatoora",
+   "aadad",
+   "qira"
+  ]
+ }
+]
