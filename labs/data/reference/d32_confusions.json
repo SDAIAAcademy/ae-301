@@ -1,0 +1,27 @@
+[
+ [
+  "leaks",
+  "supply",
+  8
+ ],
+ [
+  "leaks",
+  "meters",
+  8
+ ],
+ [
+  "payments",
+  "wastewater",
+  8
+ ],
+ [
+  "payments",
+  "billing",
+  7
+ ],
+ [
+  "connections",
+  "billing",
+  7
+ ]
+]

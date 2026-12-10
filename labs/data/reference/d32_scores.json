@@ -1,0 +1,16 @@
+{
+ "baseline": {
+  "all": 0.847,
+  "msa": 0.958,
+  "gulf": 0.847,
+  "arabizi": 0.42,
+  "en": 0.805
+ },
+ "fine-tuned encoder": {
+  "all": 0.682,
+  "msa": 0.757,
+  "gulf": 0.751,
+  "arabizi": 0.256,
+  "en": 0.638
+ }
+}

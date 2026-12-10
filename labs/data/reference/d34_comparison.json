@@ -1,0 +1,38 @@
+[
+ {
+  "approach": "baseline: word and character counts, linear",
+  "macro_f1": 0.847,
+  "msa": 0.958,
+  "gulf": 0.847,
+  "arabizi": 0.42,
+  "en": 0.805,
+  "test set": "403 messages"
+ },
+ {
+  "approach": "prompted model (google/gemma-4-31b-it)",
+  "macro_f1": 0.663,
+  "msa": 0.48,
+  "gulf": 0.373,
+  "arabizi": 0.397,
+  "en": 0.495,
+  "test set": "40 messages"
+ },
+ {
+  "approach": "fine-tuned encoder, every weight",
+  "macro_f1": 0.691,
+  "msa": 0.752,
+  "gulf": 0.744,
+  "arabizi": 0.31,
+  "en": 0.638,
+  "test set": "403 messages"
+ },
+ {
+  "approach": "fine-tuned encoder, low-rank adapter",
+  "macro_f1": 0.547,
+  "msa": 0.509,
+  "gulf": 0.61,
+  "arabizi": 0.297,
+  "en": 0.476,
+  "test set": "403 messages"
+ }
+]

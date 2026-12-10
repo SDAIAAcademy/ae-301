@@ -1,0 +1,38 @@
+[
+ {
+  "index": "baseline",
+  "macro_f1": 0.81,
+  "msa": 1.0,
+  "gulf": 0.6,
+  "arabizi": 0.505,
+  "en": 0.711,
+  "p50_ms": 5.77,
+  "p95_ms": 7.58,
+  "usd_per_1000": 0.0,
+  "priced_as": "your own processor"
+ },
+ {
+  "index": "larger",
+  "macro_f1": 0.663,
+  "msa": 0.48,
+  "gulf": 0.373,
+  "arabizi": 0.397,
+  "en": 0.495,
+  "p50_ms": 0.8,
+  "p95_ms": 1.4,
+  "usd_per_1000": 0.039,
+  "priced_as": "google/gemma-4-31b-it"
+ },
+ {
+  "index": "smaller",
+  "macro_f1": 0.692,
+  "msa": 0.524,
+  "gulf": 0.344,
+  "arabizi": 0.55,
+  "en": 0.556,
+  "p50_ms": 0.9,
+  "p95_ms": 1.4,
+  "usd_per_1000": 0.0156,
+  "priced_as": "liquid/lfm-3-1.7b"
+ }
+]

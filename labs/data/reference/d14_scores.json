@@ -1,0 +1,32 @@
+[
+ {
+  "variety": "all",
+  "n": 403,
+  "macro_f1": 0.847,
+  "accuracy": 0.861
+ },
+ {
+  "variety": "msa",
+  "n": 115,
+  "macro_f1": 0.958,
+  "accuracy": 0.965
+ },
+ {
+  "variety": "gulf",
+  "n": 157,
+  "macro_f1": 0.847,
+  "accuracy": 0.892
+ },
+ {
+  "variety": "arabizi",
+  "n": 51,
+  "macro_f1": 0.42,
+  "accuracy": 0.569
+ },
+ {
+  "variety": "en",
+  "n": 80,
+  "macro_f1": 0.805,
+  "accuracy": 0.838
+ }
+]
